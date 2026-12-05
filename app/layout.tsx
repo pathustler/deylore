@@ -26,13 +26,22 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const title = "Deylore — A newspaper that is yours";
+// Social platforms need an absolute image URL. Use the real domain when it is known: NEXT_PUBLIC_SITE_URL wins,
+// then Vercel's own production/preview hostnames, and only then localhost (local development).
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
+const title = "Deylore - A newspaper that is yours";
 const description =
   "A personalised newspaper, written for you every morning. Read it online, or have it printed and delivered to your door.";
 
 export const metadata: Metadata = {
-  // Absolute base for the social-card image. Set NEXT_PUBLIC_SITE_URL to your real domain in production.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   openGraph: { title, description, siteName: "Deylore", type: "website" },
