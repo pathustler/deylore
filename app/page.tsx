@@ -1,4 +1,5 @@
 import EditionDemo from "./_components/EditionDemo";
+import WaitlistForm from "./_components/WaitlistForm";
 import { PHOTO_CREDITS } from "./_data/photoCredits";
 
 const NAV = [
@@ -301,24 +302,7 @@ export default function Home() {
           <p className="mt-2 font-body text-[1.2rem] italic leading-[1.4]">
             Join the waitlist and we will write to you when the pilot opens.
           </p>
-          <form className="mt-6 flex flex-col gap-3 sm:flex-row" action="#">
-            <label htmlFor="email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              placeholder="Email address"
-              className="h-11 flex-1 border border-rule bg-paper px-5 font-ui text-sm text-ink placeholder:text-ink-secondary focus:border-rule-heavy focus:outline-none"
-            />
-            <button type="submit" className="btn-primary">
-              Join the waitlist
-            </button>
-          </form>
-          <p className="mt-3 font-ui text-xs text-ink-tertiary">
-            One email when the pilot opens. No spam.
-          </p>
+          <WaitlistForm />
         </section>
       </main>
 
