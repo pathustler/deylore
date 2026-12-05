@@ -758,23 +758,29 @@ function Sidebar({
 /* ---------- fold transition between editions ---------- */
 
 /**
- * The outgoing edition is drawn twice, each copy clipped to one half. The bottom half swings up over
- * the centre crease onto the top half (like folding a newspaper upwards), then the folded stack slips
- * away to reveal the next edition, which is already building underneath.
+ * Page turn: the outgoing edition's lower half swings up over the centre crease. Its back side is the
+ * upper half of the NEXT edition, so as the page lands the new front page is already there, while the
+ * live (already building) next edition is revealed underneath the lifted half. No fade, no slide.
  */
-function FoldOverlay({ prev }: { prev: Persona }) {
-  const copy = (side: "t" | "b") => (
-    <div className={`absolute left-0 w-full h-[200%] ${side === "t" ? "top-0" : "bottom-0"}`}>
-      <Sheet p={prev} stage={6} instant />
+function FoldOverlay({ prev, next }: { prev: Persona; next: Persona }) {
+  // A copy of a sheet, clipped to its top or bottom half by sitting at the top/bottom of a 200%-tall box.
+  const copy = (who: Persona, stage: number, side: "t" | "b") => (
+    <div className={`absolute left-0 h-[200%] w-full ${side === "t" ? "top-0" : "bottom-0"}`}>
+      <Sheet p={who} stage={stage} instant />
     </div>
   );
   return (
     <div className="fold-overlay pointer-events-none absolute inset-0 z-20" aria-hidden>
-      <div className="fold-all">
-        <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden bg-paper">{copy("t")}</div>
-        <div className="fold-bottom absolute inset-x-0 bottom-0 h-1/2">
-          <div className="fold-face fold-front overflow-hidden bg-paper">{copy("b")}</div>
-          <div className="fold-face fold-back bg-wash" />
+      {/* The old upper half stays put until the turning page lands on it. */}
+      <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden bg-paper">{copy(prev, 6, "t")}</div>
+      <div className="fold-bottom absolute inset-x-0 bottom-0 h-1/2">
+        <div className="fold-face fold-front overflow-hidden bg-paper">
+          {copy(prev, 6, "b")}
+          <div className="fold-shade fold-shade-front" />
+        </div>
+        <div className="fold-face fold-back overflow-hidden bg-paper">
+          {copy(next, 0, "t")}
+          <div className="fold-shade fold-shade-back" />
         </div>
       </div>
     </div>
@@ -835,7 +841,7 @@ export default function EditionDemo() {
     if (reduced) return;
     clearTimeout(foldTimer.current);
     setFold(old);
-    foldTimer.current = setTimeout(() => setFold(null), 900);
+    foldTimer.current = setTimeout(() => setFold(null), 600);
   }, [idx, reduced]);
 
   useEffect(() => () => clearTimeout(foldTimer.current), []);
@@ -856,7 +862,7 @@ export default function EditionDemo() {
     >
       <div className="relative order-2 min-h-0 lg:order-1 lg:mx-auto lg:h-full lg:w-[90%]">
         <Sheet key={`${p.id}-${run}`} p={p} stage={stage} instant={reduced} />
-        {fold && <FoldOverlay key={fold.id} prev={fold} />}
+        {fold && <FoldOverlay key={fold.id} prev={fold} next={p} />}
       </div>
       <div className="order-1 min-h-0 lg:order-2 lg:h-full">
         <Sidebar p={p} stage={stage} idx={idx} onPick={pick} />

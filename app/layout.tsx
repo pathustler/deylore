@@ -26,10 +26,17 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const title = "Deylore — A newspaper that is yours";
+const description =
+  "A personalised newspaper, written for you every morning. Read it online, or have it printed and delivered to your door.";
+
 export const metadata: Metadata = {
-  title: "Deylore — A newspaper that is yours",
-  description:
-    "A personalised newspaper, written for you every morning. Read it online, or have it printed and delivered to your door.",
+  // Absolute base for the social-card image. Set NEXT_PUBLIC_SITE_URL to your real domain in production.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title,
+  description,
+  openGraph: { title, description, siteName: "Deylore", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

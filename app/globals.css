@@ -297,12 +297,15 @@ h1, h2, h3, h4 {
   .sheet-zoom { zoom: 0.70; }
 }
 
-/* Fold transition: the outgoing edition folds upwards along its horizontal crease, then slips away */
+/* Page turn: the lower half swings up over the crease; its back is the next edition's upper half */
 .fold-overlay { perspective: 2600px; overflow: hidden; }
-.fold-all { position: absolute; inset: 0; transform-style: preserve-3d; animation: fold-away 300ms ease-in 540ms forwards; }
-.fold-bottom { transform-origin: 50% 0%; transform-style: preserve-3d; animation: fold-over 540ms cubic-bezier(0.55, 0, 0.35, 1) forwards; }
+.fold-bottom { transform-origin: 50% 0%; transform-style: preserve-3d; animation: fold-over 560ms cubic-bezier(0.5, 0, 0.3, 1) forwards; }
 .fold-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.fold-back { transform: rotateX(180deg); border: 1px solid var(--color-rule); }
+.fold-back { transform: rotateX(180deg); }
+.fold-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 30; }
+.fold-shade-front { animation: shade-front 560ms linear forwards; }
+.fold-shade-back { animation: shade-back 560ms linear forwards; }
 .fold-overlay .fade-in, .fold-overlay .build-progress { animation: none !important; opacity: 1; }
 @keyframes fold-over { from { transform: rotateX(0deg); } to { transform: rotateX(180deg); } }
-@keyframes fold-away { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-8%); opacity: 0; } }
+@keyframes shade-front { from { opacity: 0; } to { opacity: 0.22; } }
+@keyframes shade-back { from { opacity: 0.22; } to { opacity: 0; } }
